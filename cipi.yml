@@ -9,6 +9,7 @@
 version: 1
 
 app:
+  php: "8.6"                 # the PHP of the app: FPM, CLI, cron and workers
   ini:
     memory_limit: 256M
     upload_max_filesize: 16M

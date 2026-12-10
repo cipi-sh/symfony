@@ -9,7 +9,7 @@
 
 # Cipi Blog · Symfony
 
-**A small blog with an admin area, built on [Symfony 7.4 LTS](https://symfony.com) with Doctrine, deployed by [Cipi](https://cipi.sh) on your own Ubuntu VPS.**
+**A small blog with an admin area, built on [Symfony 8.2](https://symfony.com) with Doctrine, deployed by [Cipi](https://cipi.sh) on your own Ubuntu VPS.**
 
 Zero-downtime releases with Composer, the cache warmup and Doctrine migrations run beside the live release — MariaDB, Twig and a Tailwind stylesheet with the shadcn/ui look.
 
@@ -38,7 +38,7 @@ This repository is one of eight editions of the **same application**: the same p
 - **Admin area** at `/admin/posts` — sign in (Symfony Security: form login, CSRF, login throttling, remember me), see how many posts are published and how many are drafts, create, edit, publish, unpublish and delete posts. Drafts are never public.
 - **The runtime on screen** — the footer of every page and the *Runtime* card of the admin say what is serving the request: Symfony and PHP versions, PHP-FPM, Doctrine, MariaDB.
 - **The same look as the other editions** — the pages are Twig templates with the class names of the [shadcn/ui](https://ui.shadcn.com) components the React editions use, compiled by Tailwind CSS v4 into one stylesheet. No JavaScript framework.
-- **Stack** — Symfony 7.4 LTS on PHP 8.3+, Doctrine ORM and Migrations, Twig, the Validator, Monolog, MariaDB.
+- **Stack** — Symfony 8.2 on PHP 8.6, Doctrine ORM 3 and Migrations, Twig, the Validator, Monolog, MariaDB.
 - **Health route** — `/up` answers `200` when the app and its database answer.
 - **Tests** — functional tests in `tests/` (PHPUnit with the Symfony test client), run against MariaDB in CI.
 - **Server settings in Git** — [`cipi.yml`](cipi.yml).
@@ -63,7 +63,7 @@ The seeder creates one admin user:
 
 | Tool | Version |
 | --- | --- |
-| PHP | 8.3 or newer, with `pdo_mysql`, `intl`, `mbstring` |
+| PHP | 8.6 or newer, with `pdo_mysql`, `intl`, `mbstring` |
 | Composer | 2 |
 | Node.js | 22 or newer (for the stylesheet only) |
 | MariaDB | 10.11+ (or MySQL 8) |
@@ -130,7 +130,7 @@ Point `blog.example.com` (your domain) at the server, then:
 ```bash
 sudo cipi app create --symfony --user=blog --domain=blog.example.com \
     --repository=https://github.com/cipi-sh/symfony.git \
-    --engine=mariadb --php=8.5 \
+    --engine=mariadb --php=8.6 \
     --node-build='npm ci && npm run build'
 ```
 
@@ -141,7 +141,7 @@ sudo cipi app create --symfony --user=blog --domain=blog.example.com \
 | `--domain` | The domain Nginx answers on; it becomes `DEFAULT_URI` |
 | `--repository` | This repository. A public repository given by its `https://` address needs no deploy key. For your fork, use its SSH address (`git@github.com:you/symfony.git`) and add the deploy key Cipi prints (`sudo cipi deploy blog --key`) as a read-only key |
 | `--engine=mariadb` | The database on MariaDB (the server's default anyway) |
-| `--php=8.5` | The PHP version of the app: anything from 8.3 on. Left out, the server's default |
+| `--php=8.6` | The PHP the app runs on, the version `composer.json` asks for (8.6 or newer). Servers installed with Cipi 5.9.1 or later have it as their default; on an older one, `sudo cipi php install 8.6` first |
 | `--node-build` | Builds `public/build/app.css` with Tailwind in every release |
 
 Cipi creates the Linux user, a PHP-FPM pool, a MariaDB database, a Valkey instance and `~/shared/.env` — linked into every release as **`.env.local`** — with `APP_ENV=prod`, `APP_SECRET`, `DEFAULT_URI` and a `DATABASE_URL` that already names the server's version. The `.env` committed here keeps the defaults; the server's values win.
@@ -195,7 +195,7 @@ From a script: `sudo cipi app run blog php bin/console app:user:password demo@ci
 
 ### 7. Server settings from `cipi.yml`
 
-[`cipi.yml`](cipi.yml) keeps this app's server settings in Git: PHP settings of the app, how many releases to keep, a database snapshot before each deploy and the stylesheet build.
+[`cipi.yml`](cipi.yml) keeps this app's server settings in Git: the PHP version (8.6) and settings of the app, how many releases to keep, a database snapshot before each deploy and the stylesheet build.
 
 ```bash
 sudo cipi yml validate blog
