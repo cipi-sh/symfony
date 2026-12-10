@@ -5,8 +5,6 @@ namespace App\Tests;
 use App\Command\SeedCommand;
 use App\Entity\Post;
 use App\Entity\User;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
-use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 final class AdminTest extends AppTestCase
@@ -20,7 +18,7 @@ final class AdminTest extends AppTestCase
 
     public function testTheDemoAccountCanSignIn(): void
     {
-        $this->runCommand('app:seed');
+        self::runCommand('app:seed');
 
         $this->client->request('GET', '/login');
         $this->client->submitForm('Sign in', [
@@ -46,8 +44,8 @@ final class AdminTest extends AppTestCase
 
     public function testTheSeederIsSafeToRunTwice(): void
     {
-        $this->runCommand('app:seed');
-        $this->runCommand('app:seed');
+        self::runCommand('app:seed');
+        self::runCommand('app:seed');
 
         self::assertSame(1, $this->entityManager->getRepository(User::class)->count());
         self::assertSame(12, $this->entityManager->getRepository(Post::class)->count());
@@ -143,23 +141,11 @@ final class AdminTest extends AppTestCase
     {
         $this->createUser('demo@cipi.sh');
 
-        $tester = $this->runCommand('app:user:password', ['email' => 'DEMO@cipi.sh', '--password' => 'brand-new-secret']);
+        $result = self::runCommand('app:user:password', ['email' => 'DEMO@cipi.sh', '--password' => 'brand-new-secret']);
 
-        $tester->assertCommandIsSuccessful();
+        $this->assertCommandIsSuccessful($result);
         $this->entityManager->clear();
         $user = $this->entityManager->getRepository(User::class)->findOneBy(['email' => 'demo@cipi.sh']);
         self::assertTrue(static::getContainer()->get(UserPasswordHasherInterface::class)->isPasswordValid($user, 'brand-new-secret'));
-    }
-
-    /**
-     * @param array<string, string> $input
-     */
-    private function runCommand(string $name, array $input = []): CommandTester
-    {
-        $application = new Application(static::$kernel);
-        $tester = new CommandTester($application->find($name));
-        $tester->execute($input);
-
-        return $tester;
     }
 }
