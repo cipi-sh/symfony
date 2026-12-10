@@ -1,0 +1,33 @@
+{% extends 'layout_blog.html.twig' %}
+{% import '_ui.html.twig' as ui %}
+{% import '_icons.html.twig' as icons %}
+
+{% block title %}Blog · Cipi Blog{% endblock %}
+
+{% block content %}
+    <section class="mb-10 flex flex-col items-start gap-4">
+        <span class="{{ ui.badge('outline') }}">{{ stack().name }}</span>
+        <h1 class="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+            Notes on shipping apps to your own server
+        </h1>
+        <p class="max-w-2xl text-muted-foreground">{{ stack().tagline }}</p>
+    </section>
+
+    <div class="flex flex-col gap-8">
+        {{ include('partials/flash.html.twig') }}
+        {% if posts.items is not empty %}
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {% for post in posts.items %}
+                    {{ include('partials/post_card.html.twig', {post: post}) }}
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="flex flex-col items-center gap-2 rounded-xl border border-dashed p-12 text-center">
+                {{ icons.icon('newspaper', 'size-8 text-muted-foreground') }}
+                <p class="font-medium">No posts yet</p>
+                <p class="text-sm text-muted-foreground">Seed the database or write the first one.</p>
+            </div>
+        {% endif %}
+        {{ include('partials/pagination.html.twig', {page: posts, route: 'blog_index'}) }}
+    </div>
+{% endblock %}

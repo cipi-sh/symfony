@@ -1,0 +1,14 @@
+{% extends 'layout_admin.html.twig' %}
+
+{% block title %}New post · Cipi Blog{% endblock %}
+{% block heading %}New post{% endblock %}
+{% block description %}<p class="text-sm text-muted-foreground">Write it, then publish it now or keep it as a draft.</p>{% endblock %}
+
+{% block content %}
+    {{ include('admin/posts/_form.html.twig', {
+        input: input,
+        errors: errors,
+        action: path('admin_posts_store'),
+        submit_label: 'Create post',
+    }) }}
+{% endblock %}

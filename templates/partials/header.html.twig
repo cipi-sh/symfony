@@ -1,0 +1,32 @@
+{% import '_ui.html.twig' as ui %}
+{% import '_icons.html.twig' as icons %}
+<header class="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <div class="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4 sm:px-6">
+        <a href="{{ path('blog_index') }}" class="flex items-center gap-2 font-semibold tracking-tight">
+            {{ include('partials/logo.html.twig', {class: 'size-5'}) }}
+            <span>Cipi Blog</span>
+        </a>
+        <span class="hidden sm:inline-flex"><span class="{{ ui.badge('secondary') }}">{{ stack().name }}</span></span>
+        <nav class="ml-auto flex items-center gap-1">
+            <a href="{{ path('blog_index') }}" class="{{ ui.button('ghost', 'sm') }}">Blog</a>
+            {% if app.user %}
+                <a href="{{ path('admin_posts') }}" class="{{ ui.button('ghost', 'sm') }}">
+                    {{ icons.icon('layout-dashboard') }}
+                    Admin
+                </a>
+                <form method="post" action="{{ path('app_logout') }}">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                    <button type="submit" class="{{ ui.button('outline', 'sm') }}">
+                        {{ icons.icon('log-out') }}
+                        Sign out
+                    </button>
+                </form>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="{{ ui.button('outline', 'sm') }}">
+                    {{ icons.icon('log-in') }}
+                    Sign in
+                </a>
+            {% endif %}
+        </nav>
+    </div>
+</header>

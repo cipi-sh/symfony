@@ -1,0 +1,36 @@
+{# input: App\Dto\PostInput, errors: field => message, action, submit_label #}
+{% import '_ui.html.twig' as ui %}
+<form method="post" action="{{ action }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('post-form') }}">
+    <div class="{{ ui.card() }}">
+        <div class="flex flex-col gap-6 px-6">
+            <div class="grid gap-2">
+                <label for="title" class="{{ ui.label() }}">Title</label>
+                <input id="title" name="title" value="{{ input.title }}" maxlength="255" required class="{{ ui.input() }}"{% if errors.title is defined %} aria-invalid="true"{% endif %}>
+                {% if errors.title is defined %}<p class="text-sm text-destructive">{{ errors.title }}</p>{% endif %}
+            </div>
+            <div class="grid gap-2">
+                <label for="excerpt" class="{{ ui.label() }}">Excerpt</label>
+                <textarea id="excerpt" name="excerpt" rows="2" maxlength="300" placeholder="One or two sentences for the home page. Optional." class="{{ ui.textarea() }}"{% if errors.excerpt is defined %} aria-invalid="true"{% endif %}>{{ input.excerpt }}</textarea>
+                {% if errors.excerpt is defined %}<p class="text-sm text-destructive">{{ errors.excerpt }}</p>{% endif %}
+            </div>
+            <div class="grid gap-2">
+                <label for="body" class="{{ ui.label() }}">Body</label>
+                <textarea id="body" name="body" rows="14" required class="{{ ui.textarea() }} font-mono text-sm"{% if errors.body is defined %} aria-invalid="true"{% endif %}>{{ input.body }}</textarea>
+                <p class="text-xs text-muted-foreground">Separate paragraphs with a blank line. Start a line with “## ” for a heading, and wrap code in `backticks`.</p>
+                {% if errors.body is defined %}<p class="text-sm text-destructive">{{ errors.body }}</p>{% endif %}
+            </div>
+            <div class="flex items-start gap-3 rounded-lg border p-4">
+                <input id="published" name="published" type="checkbox" value="1" class="{{ ui.checkbox() }} mt-0.5"{% if input.published %} checked{% endif %}>
+                <div class="grid gap-1">
+                    <label for="published" class="{{ ui.label() }}">Published</label>
+                    <p class="text-sm text-muted-foreground">Visible on the blog. Leave it unchecked to keep the post as a draft.</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 border-t px-6 pt-6">
+            <a href="{{ path('admin_posts') }}" class="{{ ui.button('outline') }}">Cancel</a>
+            <button type="submit" class="{{ ui.button() }}">{{ submit_label }}</button>
+        </div>
+    </div>
+</form>

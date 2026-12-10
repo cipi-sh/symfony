@@ -1,0 +1,8 @@
+{% import '_ui.html.twig' as ui %}
+{% import '_icons.html.twig' as icons %}
+{% for message in app.flashes('status') %}
+    <div role="alert" class="{{ ui.alert() }}">
+        {{ icons.icon('circle-check') }}
+        <div class="col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground [&_p]:leading-relaxed">{{ message }}</div>
+    </div>
+{% endfor %}

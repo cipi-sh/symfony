@@ -1,0 +1,25 @@
+{% extends 'layout_admin.html.twig' %}
+{% import '_ui.html.twig' as ui %}
+{% import '_icons.html.twig' as icons %}
+
+{% block title %}Edit: {{ post.title }} · Cipi Blog{% endblock %}
+{% block heading %}Edit post{% endblock %}
+{% block description %}<p class="text-sm text-muted-foreground">/posts/{{ post.slug }}</p>{% endblock %}
+
+{% block actions %}
+    {% if post.published %}
+        <a href="{{ path('blog_show', {slug: post.slug}) }}" class="{{ ui.button('outline') }}">
+            {{ icons.icon('external-link') }}
+            View
+        </a>
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    {{ include('admin/posts/_form.html.twig', {
+        input: input,
+        errors: errors,
+        action: path('admin_posts_update', {id: post.id}),
+        submit_label: 'Save changes',
+    }) }}
+{% endblock %}

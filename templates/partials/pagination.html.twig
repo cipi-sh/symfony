@@ -1,0 +1,34 @@
+{# page: App\Blog\Page, route: the route of the list #}
+{% import '_ui.html.twig' as ui %}
+{% import '_icons.html.twig' as icons %}
+{% if page.last > 1 %}
+    <nav aria-label="Pagination" class="flex items-center justify-center gap-1">
+        {% if page.current > 1 %}
+            <a href="{{ path(route, page.current - 1 > 1 ? {page: page.current - 1} : {}) }}" aria-label="Previous" class="{{ ui.button('ghost', 'sm') }}">
+                {{ icons.icon('chevron-left') }}<span class="hidden sm:inline">Previous</span>
+            </a>
+        {% else %}
+            <button type="button" disabled aria-label="Previous" class="{{ ui.button('ghost', 'sm') }}">
+                {{ icons.icon('chevron-left') }}<span class="hidden sm:inline">Previous</span>
+            </button>
+        {% endif %}
+
+        {% for n in page.numbers %}
+            {% if n is null %}
+                <span class="px-2 text-sm text-muted-foreground">…</span>
+            {% else %}
+                <a href="{{ path(route, n > 1 ? {page: n} : {}) }}"{% if n == page.current %} aria-current="page"{% endif %} class="{{ ui.button(n == page.current ? 'outline' : 'ghost', 'icon') }}">{{ n }}</a>
+            {% endif %}
+        {% endfor %}
+
+        {% if page.current < page.last %}
+            <a href="{{ path(route, {page: page.current + 1}) }}" aria-label="Next" class="{{ ui.button('ghost', 'sm') }}">
+                <span class="hidden sm:inline">Next</span>{{ icons.icon('chevron-right') }}
+            </a>
+        {% else %}
+            <button type="button" disabled aria-label="Next" class="{{ ui.button('ghost', 'sm') }}">
+                <span class="hidden sm:inline">Next</span>{{ icons.icon('chevron-right') }}
+            </button>
+        {% endif %}
+    </nav>
+{% endif %}
