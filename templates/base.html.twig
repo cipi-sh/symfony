@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Cipi Blog{% endblock %}</title>
+        {% block meta %}{% endblock %}
+        <link rel="icon" href="/favicon.ico">
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600">
+        <link rel="stylesheet" href="{{ versioned('build/app.css') }}">
+    </head>
+    <body class="antialiased">
+        {% block body %}{% endblock %}
+    </body>
+</html>

@@ -1,0 +1,110 @@
+{% extends 'layout_admin.html.twig' %}
+{% import '_ui.html.twig' as ui %}
+{% import '_icons.html.twig' as icons %}
+
+{% block title %}Admin · Cipi Blog{% endblock %}
+{% block heading %}Posts{% endblock %}
+{% block description %}<p class="text-sm text-muted-foreground">Write, publish and remove the posts of the blog.</p>{% endblock %}
+
+{% block actions %}
+    <a href="{{ path('admin_posts_create') }}" class="{{ ui.button() }}">
+        {{ icons.icon('plus') }}
+        New post
+    </a>
+{% endblock %}
+
+{% block content %}
+    <div class="grid gap-4 sm:grid-cols-3">
+        {% for stat in [
+            {label: 'Posts', value: stats.total, icon: 'file-text'},
+            {label: 'Published', value: stats.published, icon: 'send'},
+            {label: 'Drafts', value: stats.drafts, icon: 'square-pen'},
+        ] %}
+            <div class="{{ ui.card('gap-2 py-5') }}">
+                <div class="flex flex-row items-center justify-between px-5 text-muted-foreground">
+                    <div class="text-sm text-muted-foreground">{{ stat.label }}</div>
+                    {{ icons.icon(stat.icon, 'size-4') }}
+                </div>
+                <div class="px-5">
+                    <p class="text-3xl font-semibold tracking-tight tabular-nums">{{ stat.value }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="{{ ui.card('gap-0 py-0') }}">
+        <div class="relative w-full overflow-x-auto">
+            <table class="w-full caption-bottom text-sm">
+                <thead class="[&_tr]:border-b">
+                    <tr class="border-b transition-colors hover:bg-muted/50">
+                        <th class="h-10 px-2 pl-6 text-left align-middle font-medium whitespace-nowrap text-foreground">Title</th>
+                        <th class="h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground">Status</th>
+                        <th class="hidden h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground md:table-cell">Published</th>
+                        <th class="hidden h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground md:table-cell">Updated</th>
+                        <th class="h-10 px-2 pr-6 text-right align-middle font-medium whitespace-nowrap text-foreground"><span class="sr-only">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody class="[&_tr:last-child]:border-0">
+                    {% for post in posts.items %}
+                        <tr class="border-b transition-colors hover:bg-muted/50">
+                            <td class="max-w-xs truncate p-2 pl-6 align-middle font-medium whitespace-nowrap sm:max-w-md">
+                                <a href="{{ path('admin_posts_edit', {id: post.id}) }}" class="hover:underline">{{ post.title }}</a>
+                            </td>
+                            <td class="p-2 align-middle whitespace-nowrap">
+                                {% if post.published %}
+                                    <span class="{{ ui.badge('secondary') }}">Published</span>
+                                {% else %}
+                                    <span class="{{ ui.badge('outline') }}">Draft</span>
+                                {% endif %}
+                            </td>
+                            <td class="hidden p-2 align-middle whitespace-nowrap text-muted-foreground md:table-cell">
+                                {{ post.publishedAt ? post.publishedAt|date('M j, Y') : '—' }}
+                            </td>
+                            <td class="hidden p-2 align-middle whitespace-nowrap text-muted-foreground md:table-cell">
+                                {{ post.updatedAt|date('M j, Y') }}
+                            </td>
+                            <td class="p-2 pr-6 align-middle whitespace-nowrap">
+                                <div class="flex justify-end gap-1">
+                                    <a href="{{ path('admin_posts_edit', {id: post.id}) }}" aria-label="Edit {{ post.title }}" class="{{ ui.button('ghost', 'icon') }}">
+                                        {{ icons.icon('pencil') }}
+                                    </a>
+                                    <button type="button" aria-label="Delete {{ post.title }}" class="{{ ui.button('ghost', 'icon') }}" onclick="document.getElementById('delete-post-{{ post.id }}').showModal()">
+                                        {{ icons.icon('trash') }}
+                                    </button>
+                                    {{ include('admin/posts/_delete_dialog.html.twig', {post: post}) }}
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="p-2 py-10 text-center align-middle text-muted-foreground">No posts yet. Create the first one.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {{ include('partials/pagination.html.twig', {page: posts, route: 'admin_posts'}) }}
+
+    <div class="{{ ui.card() }}">
+        <div class="flex flex-col gap-1.5 px-6">
+            <div class="leading-none font-semibold">Runtime</div>
+            <div class="text-sm text-muted-foreground">What is serving this page right now.</div>
+        </div>
+        <div class="px-6">
+            <dl class="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+                <div class="flex justify-between gap-4 border-b pb-2">
+                    <dt class="text-muted-foreground">Stack</dt>
+                    <dd class="font-medium">{{ stack().name }}</dd>
+                </div>
+                {% for detail in stack().details %}
+                    <div class="flex justify-between gap-4 border-b pb-2">
+                        <dt class="text-muted-foreground">{{ detail.label }}</dt>
+                        <dd class="text-right font-medium">{{ detail.value }}</dd>
+                    </div>
+                {% endfor %}
+            </dl>
+        </div>
+    </div>
+{% endblock %}

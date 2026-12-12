@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="flex min-h-svh flex-col">
+        {{ include('partials/header.html.twig') }}
+        <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
+            {% block content %}{% endblock %}
+        </main>
+        {{ include('partials/footer.html.twig') }}
+    </div>
+{% endblock %}

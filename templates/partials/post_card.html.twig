@@ -1,0 +1,16 @@
+{% import '_icons.html.twig' as icons %}
+<article class="group relative flex flex-col gap-3 rounded-xl border bg-card p-6 shadow-xs transition-colors hover:bg-accent/40">
+    <p class="text-xs text-muted-foreground">
+        <time datetime="{{ post.publishedAt|date('c') }}">{{ post.publishedAt|date('M j, Y') }}</time>
+        <span aria-hidden="true"> · </span>
+        {{ post.body|reading_time }}
+    </p>
+    <h2 class="text-lg leading-snug font-semibold tracking-tight">
+        <a href="{{ path('blog_show', {slug: post.slug}) }}" class="after:absolute after:inset-0">{{ post.title }}</a>
+    </h2>
+    <p class="line-clamp-3 text-sm text-muted-foreground">{{ post.excerpt|excerpt_of(post.body) }}</p>
+    <span class="mt-auto inline-flex items-center gap-1 text-sm font-medium">
+        Read post
+        {{ icons.icon('arrow-right', 'size-4 transition-transform group-hover:translate-x-0.5') }}
+    </span>
+</article>

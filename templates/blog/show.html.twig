@@ -1,0 +1,44 @@
+{% extends 'layout_blog.html.twig' %}
+{% import '_ui.html.twig' as ui %}
+{% import '_icons.html.twig' as icons %}
+
+{% block title %}{{ post.title }} · Cipi Blog{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="{{ post.excerpt|excerpt_of(post.body) }}">
+{% endblock %}
+
+{% block content %}
+    <article class="mx-auto flex max-w-2xl flex-col gap-8">
+        <div class="flex items-center justify-between gap-2">
+            <a href="{{ path('blog_index') }}" class="{{ ui.button('ghost', 'sm') }} -ml-3">
+                {{ icons.icon('arrow-left') }}
+                All posts
+            </a>
+            {% if app.user %}
+                <a href="{{ path('admin_posts_edit', {id: post.id}) }}" class="{{ ui.button('outline', 'sm') }}">
+                    {{ icons.icon('pencil') }}
+                    Edit
+                </a>
+            {% endif %}
+        </div>
+
+        <header class="flex flex-col gap-4">
+            <p class="text-sm text-muted-foreground">
+                <time datetime="{{ post.publishedAt|date('c') }}">{{ post.publishedAt|date('M j, Y') }}</time>
+                <span aria-hidden="true"> · </span>
+                {{ post.body|reading_time }}
+            </p>
+            <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{{ post.title }}</h1>
+            {% if post.excerpt %}
+                <p class="text-lg text-muted-foreground">{{ post.excerpt }}</p>
+            {% endif %}
+        </header>
+
+        <div role="none" class="h-px w-full shrink-0 bg-border"></div>
+
+        <div class="flex flex-col gap-5 text-base leading-7 text-foreground/90">
+            {{ post.body|post_body }}
+        </div>
+    </article>
+{% endblock %}

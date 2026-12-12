@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+{% import '_ui.html.twig' as ui %}
+
+{% block title %}Sign in · Cipi Blog{% endblock %}
+
+{% block body %}
+    <div class="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted/30 p-6">
+        <a href="{{ path('blog_index') }}" class="flex items-center gap-2 font-semibold tracking-tight">
+            {{ include('partials/logo.html.twig', {class: 'size-6'}) }}
+            Cipi Blog
+        </a>
+        <div class="{{ ui.card() }} w-full max-w-sm">
+            <div class="flex flex-col gap-1.5 px-6">
+                <div class="text-xl leading-none font-semibold">Sign in</div>
+                <div class="text-sm text-muted-foreground">Use the admin account to write and publish posts.</div>
+            </div>
+            <div class="px-6">
+                <form method="post" action="{{ path('app_login') }}" class="flex flex-col gap-5">
+                    {{ include('partials/flash.html.twig') }}
+                    <div class="grid gap-2">
+                        <label for="email" class="{{ ui.label() }}">Email</label>
+                        <input id="email" name="email" type="email" value="{{ last_email }}" autocomplete="email" placeholder="demo@cipi.sh" required autofocus class="{{ ui.input() }}"{% if error %} aria-invalid="true"{% endif %}>
+                        {% if error %}
+                            <p class="text-sm text-destructive">{{ error.messageKey|replace(error.messageData) }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="grid gap-2">
+                        <label for="password" class="{{ ui.label() }}">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required class="{{ ui.input() }}">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="remember" name="remember" type="checkbox" class="{{ ui.checkbox() }}">
+                        <label for="remember" class="{{ ui.label() }} font-normal">Remember me</label>
+                    </div>
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                    <button type="submit" class="{{ ui.button() }} w-full">Sign in</button>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
